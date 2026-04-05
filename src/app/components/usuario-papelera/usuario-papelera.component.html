@@ -1,0 +1,45 @@
+<div class="papelera-card" *ngIf="total > 0">
+
+  <div class="papelera-toolbar" (click)="toggleMostrar()">
+    <h2 class="papelera-title">
+      &#128465; Papelera
+      <span class="papelera-count">{{ total }}</span>
+    </h2>
+    <span class="toggle-icon">{{ mostrar ? '▲' : '▼' }}</span>
+  </div>
+
+  <div class="table-wrapper" *ngIf="mostrar">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Rol original</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of usuarios">
+          <td class="col-id">{{ u.id }}</td>
+          <td class="col-nombre">
+            <span class="avatar-del">{{ u.nombre.charAt(0).toUpperCase() }}</span>
+            <s>{{ u.nombre }}</s>
+          </td>
+          <td class="col-email"><s>{{ u.email }}</s></td>
+          <td>
+            <span class="rol-badge" [ngClass]="'rol-' + u.rol.toLowerCase()">
+              {{ u.rol }}
+            </span>
+          </td>
+          <td>
+            <button class="btn-restore" (click)="onRestaurar(u.id)" title="Restaurar">
+              &#8635; Restaurar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
