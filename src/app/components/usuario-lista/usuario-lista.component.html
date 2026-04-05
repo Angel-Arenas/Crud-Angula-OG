@@ -1,0 +1,66 @@
+<div class="list-card">
+
+  <div class="list-toolbar">
+    <h2 class="list-title">Usuarios Activos</h2>
+    <button class="btn-primary" (click)="onNuevo()">
+      + Nuevo Usuario
+    </button>
+  </div>
+
+  <!-- Estado: cargando -->
+  <div class="state-box" *ngIf="cargando">
+    <span class="spinner"></span>
+    <p>Cargando usuarios...</p>
+  </div>
+
+  <!-- Estado: error -->
+  <div class="state-error" *ngIf="error && !cargando">
+    <span class="error-icon">&#9888;</span>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Tabla -->
+  <div class="table-wrapper" *ngIf="!cargando && !error">
+    <table class="data-table" *ngIf="usuarios.length > 0; else sinUsuarios">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let u of usuarios"
+          [class.row-selected]="usuarioSeleccionadoId === u.id"
+        >
+          <td class="col-id">{{ u.id }}</td>
+          <td class="col-nombre">
+            <span class="avatar">{{ u.nombre.charAt(0).toUpperCase() }}</span>
+            {{ u.nombre }}
+          </td>
+          <td class="col-email">{{ u.email }}</td>
+          <td class="col-rol">
+            <span class="rol-badge" [ngClass]="'rol-' + u.rol.toLowerCase()">
+              {{ u.rol }}
+            </span>
+          </td>
+          <td class="col-acciones">
+            <button class="btn-icon edit" (click)="onEditar(u)" title="Editar">&#9998;</button>
+            <button class="btn-icon delete" (click)="onEliminar(u.id)" title="Eliminar">&#128465;</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #sinUsuarios>
+      <div class="empty-state">
+        <p>No hay usuarios activos.</p>
+        <button class="btn-primary" (click)="onNuevo()">Crear el primero</button>
+      </div>
+    </ng-template>
+  </div>
+
+</div>
