@@ -1,3 +1,5 @@
+<!-- usuario-papelera.component.html -->
+
 <div class="papelera-card" *ngIf="total > 0">
 
   <div class="papelera-toolbar" (click)="toggleMostrar()">
@@ -13,25 +15,28 @@
       <thead>
         <tr>
           <th>#</th>
-          <th>Nombre</th>
+          <th>Nombre completo</th>
           <th>Email</th>
-          <th>Rol original</th>
+          <th>Teléfono</th>
+          <th>Fecha nacimiento</th>
           <th>Acción</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let u of usuarios">
           <td class="col-id">{{ u.id }}</td>
+
           <td class="col-nombre">
-            <span class="avatar-del">{{ u.nombre.charAt(0).toUpperCase() }}</span>
-            <s>{{ u.nombre }}</s>
+            <span class="avatar-del">{{ u.nombreCompleto.charAt(0).toUpperCase() }}</span>
+            <s>{{ u.nombreCompleto }}</s>
           </td>
+
           <td class="col-email"><s>{{ u.email }}</s></td>
-          <td>
-            <span class="rol-badge" [ngClass]="'rol-' + u.rol.toLowerCase()">
-              {{ u.rol }}
-            </span>
-          </td>
+
+          <td class="col-telefono">{{ u.telefono ? u.telefono : '—' }}</td>
+
+          <td class="col-fecha">{{ formatearFecha(u.fechaNacimiento) }}</td>
+
           <td>
             <button class="btn-restore" (click)="onRestaurar(u.id)" title="Restaurar">
               &#8635; Restaurar

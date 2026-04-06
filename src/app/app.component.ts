@@ -2,44 +2,38 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 
-// Componentes standalone hijos
-import { UsuarioListaComponent }      from './components/usuario-lista/usuario-lista.component';
-import { UsuarioFormularioComponent, FormularioData } from './components/usuario-formulario/usuario-formulario.component';
-import { UsuarioPapeleraComponent }   from './components/usuario-papelera/usuario-papelera.component';
+import { UsuarioListaComponent }     from './components/usuario-lista/usuario-lista.component';
+import { UsuarioFormularioComponent } from './components/usuario-formulario/usuario-formulario.component';
+import { UsuarioPapeleraComponent }  from './components/usuario-papelera/usuario-papelera.component';
 
-// Modelo y servicio
-import { Usuario } from './modelos/usuario.model';
+import { Usuario, FormularioData } from './modelos/usuario.model';
 import { UsuarioService } from './servicios/usuario.service';
 
 @Component({
   selector: 'app-root',
-  standalone: true,   // ← standalone
+  standalone: true,
   imports: [
     CommonModule,
-    HttpClientModule,              // necesario para que HttpClient funcione en standalone
-    UsuarioListaComponent,         // ← se importan directamente los componentes hijos
+    HttpClientModule,
+    UsuarioListaComponent,
     UsuarioFormularioComponent,
     UsuarioPapeleraComponent,
   ],
-  providers: [UsuarioService],     // ← el servicio se puede proveer aquí o en main.ts
+  providers: [UsuarioService],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
 
-  // ── Estado de la UI ───────────────────────────────────────────────
   mostrarFormulario   = false;
   cargandoLista       = false;
   cargandoFormulario  = false;
   mensajeExito        = '';
   errorGlobal         = '';
 
-  // ── Datos ─────────────────────────────────────────────────────────
   usuariosActivos:    Usuario[] = [];
   usuariosEliminados: Usuario[] = [];
-
-  // ── @Input() hacia el formulario ──────────────────────────────────
-  usuarioAEditar: Usuario | null = null;
+  usuarioAEditar:     Usuario | null = null;
 
   constructor(private usuarioService: UsuarioService) {}
 
@@ -47,11 +41,11 @@ export class AppComponent implements OnInit {
     this.cargarUsuarios();
   }
 
-  // ── Carga inicial ─────────────────────────────────────────────────
   cargarUsuarios(): void {
     this.cargandoLista = true;
     this.errorGlobal   = '';
 
+    // GET /api/usuarios/estado?activo=true
     this.usuarioService.listar().subscribe({
       next: (data) => {
         this.usuariosActivos = data;
@@ -63,26 +57,24 @@ export class AppComponent implements OnInit {
       }
     });
 
+    // GET /api/usuarios/estado?activo=false
     this.usuarioService.listarEliminados().subscribe({
       next: (data) => { this.usuariosEliminados = data; },
       error: () => {}
     });
   }
 
-  // ── Recibe @Output() nuevo() de usuario-lista ─────────────────────
   onNuevo(): void {
     this.usuarioAEditar    = null;
     this.mostrarFormulario = true;
   }
 
-  // ── Recibe @Output() editar(usuario) de usuario-lista ────────────
   onEditar(usuario: Usuario): void {
     this.usuarioAEditar    = usuario;
     this.mostrarFormulario = true;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // ── Recibe @Output() guardar(data) de usuario-formulario ──────────
   onGuardar(data: FormularioData): void {
     this.cargandoFormulario = true;
 
@@ -107,12 +99,11 @@ export class AppComponent implements OnInit {
     });
   }
 
-  // ── Recibe @Output() cancelar() de usuario-formulario ─────────────
   onCancelar(): void {
     this.cerrarFormulario();
   }
 
-  // ── Recibe @Output() eliminar(id) de usuario-lista ────────────────
+  // PATCH /api/usuarios/{id}/eliminar
   onEliminar(id: number): void {
     this.usuarioService.eliminar(id).subscribe({
       next: () => {
@@ -123,7 +114,7 @@ export class AppComponent implements OnInit {
     });
   }
 
-  // ── Recibe @Output() restaurar(id) de usuario-papelera ───────────
+  // PATCH /api/usuarios/{id}/restaurar
   onRestaurar(id: number): void {
     this.usuarioService.restaurar(id).subscribe({
       next: () => {

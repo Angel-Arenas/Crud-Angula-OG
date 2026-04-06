@@ -37,6 +37,17 @@
   border-radius: 100px;
 }
 
+/* Fila de dos columnas */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -47,10 +58,18 @@
   font-size: 13px;
   font-weight: 500;
   color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.form-group input,
-.form-group select {
+.label-opcional {
+  font-size: 11px;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.form-group input {
   height: 38px;
   padding: 0 12px;
   border: 1px solid #cbd5e1;
@@ -62,19 +81,16 @@
   transition: border-color .15s, box-shadow .15s;
 }
 
-.form-group input:focus,
-.form-group select:focus {
+.form-group input:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37,99,235,.12);
 }
 
-.form-group.has-error input,
-.form-group.has-error select {
+.form-group.has-error input {
   border-color: #dc2626;
 }
 
-.form-group input:disabled,
-.form-group select:disabled {
+.form-group input:disabled {
   background: #f8fafc;
   opacity: .6;
   cursor: not-allowed;

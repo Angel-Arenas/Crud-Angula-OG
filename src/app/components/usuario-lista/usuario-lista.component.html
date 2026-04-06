@@ -1,3 +1,5 @@
+<!-- usuario-lista.component.html -->
+
 <div class="list-card">
 
   <div class="list-toolbar">
@@ -25,9 +27,11 @@
       <thead>
         <tr>
           <th>#</th>
-          <th>Nombre</th>
+          <th>Nombre completo</th>
           <th>Email</th>
-          <th>Rol</th>
+          <th>Teléfono</th>
+          <th>Fecha nacimiento</th>
+          <th>Estado</th>
           <th>Acciones</th>
         </tr>
       </thead>
@@ -37,27 +41,40 @@
           [class.row-selected]="usuarioSeleccionadoId === u.id"
         >
           <td class="col-id">{{ u.id }}</td>
+
           <td class="col-nombre">
-            <span class="avatar">{{ u.nombre.charAt(0).toUpperCase() }}</span>
-            {{ u.nombre }}
+            <span class="avatar">{{ u.nombreCompleto.charAt(0).toUpperCase() }}</span>
+            {{ u.nombreCompleto }}
           </td>
+
           <td class="col-email">{{ u.email }}</td>
-          <td class="col-rol">
-            <span class="rol-badge" [ngClass]="'rol-' + u.rol.toLowerCase()">
-              {{ u.rol }}
+
+          <td class="col-telefono">
+            {{ u.telefono ? u.telefono : '—' }}
+          </td>
+
+          <td class="col-fecha">
+            {{ formatearFecha(u.fechaNacimiento) }}
+          </td>
+
+          <td class="col-estado">
+            <span class="estado-badge" [ngClass]="u.estaActivo ? 'estado-activo' : 'estado-inactivo'">
+              {{ u.estaActivo ? 'Activo' : 'Inactivo' }}
             </span>
           </td>
+
           <td class="col-acciones">
-            <button class="btn-icon edit" (click)="onEditar(u)" title="Editar">&#9998;</button>
+            <button class="btn-icon edit"   (click)="onEditar(u)"     title="Editar">&#9998;</button>
             <button class="btn-icon delete" (click)="onEliminar(u.id)" title="Eliminar">&#128465;</button>
           </td>
         </tr>
       </tbody>
     </table>
 
+    <!-- Estado vacío -->
     <ng-template #sinUsuarios>
       <div class="empty-state">
-        <p>No hay usuarios activos.</p>
+        <p>No hay usuarios activos registrados.</p>
         <button class="btn-primary" (click)="onNuevo()">Crear el primero</button>
       </div>
     </ng-template>

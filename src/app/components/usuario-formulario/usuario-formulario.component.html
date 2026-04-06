@@ -1,3 +1,5 @@
+<!-- usuario-formulario.component.html -->
+
 <div class="form-card">
 
   <div class="form-header">
@@ -7,21 +9,21 @@
     </span>
   </div>
 
-  <!-- Campo: Nombre -->
-  <div class="form-group" [class.has-error]="errores.nombre">
-    <label for="nombre">Nombre completo</label>
+  <!-- Nombre Completo -->
+  <div class="form-group" [class.has-error]="errores.nombreCompleto">
+    <label for="nombreCompleto">Nombre completo</label>
     <input
-      id="nombre"
+      id="nombreCompleto"
       type="text"
-      placeholder="Ej: Ana García"
-      [(ngModel)]="formulario.nombre"
-      (ngModelChange)="limpiarError('nombre')"
+      placeholder="Ej: Ana García López"
+      [(ngModel)]="formulario.nombreCompleto"
+      (ngModelChange)="limpiarError('nombreCompleto')"
       [disabled]="cargando"
     />
-    <span class="error-msg" *ngIf="errores.nombre">{{ errores.nombre }}</span>
+    <span class="error-msg" *ngIf="errores.nombreCompleto">{{ errores.nombreCompleto }}</span>
   </div>
 
-  <!-- Campo: Email -->
+  <!-- Email -->
   <div class="form-group" [class.has-error]="errores.email">
     <label for="email">Correo electrónico</label>
     <input
@@ -35,12 +37,37 @@
     <span class="error-msg" *ngIf="errores.email">{{ errores.email }}</span>
   </div>
 
-  <!-- Campo: Rol -->
-  <div class="form-group">
-    <label for="rol">Rol</label>
-    <select id="rol" [(ngModel)]="formulario.rol" [disabled]="cargando">
-      <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
-    </select>
+  <!-- Fila: Teléfono + Fecha Nacimiento -->
+  <div class="form-row">
+
+    <!-- Teléfono (opcional) -->
+    <div class="form-group">
+      <label for="telefono">
+        Teléfono
+        <span class="label-opcional">(opcional)</span>
+      </label>
+      <input
+        id="telefono"
+        type="tel"
+        placeholder="Ej: +51 999 888 777"
+        [(ngModel)]="formulario.telefono"
+        [disabled]="cargando"
+      />
+    </div>
+
+    <!-- Fecha de Nacimiento -->
+    <div class="form-group" [class.has-error]="errores.fechaNacimiento">
+      <label for="fechaNacimiento">Fecha de nacimiento</label>
+      <input
+        id="fechaNacimiento"
+        type="date"
+        [(ngModel)]="formulario.fechaNacimiento"
+        (ngModelChange)="limpiarError('fechaNacimiento')"
+        [disabled]="cargando"
+      />
+      <span class="error-msg" *ngIf="errores.fechaNacimiento">{{ errores.fechaNacimiento }}</span>
+    </div>
+
   </div>
 
   <!-- Botones -->

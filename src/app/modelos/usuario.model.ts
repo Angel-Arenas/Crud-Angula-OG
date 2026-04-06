@@ -1,13 +1,15 @@
 export interface Usuario {
   id: number;
-  nombre: string;
+  nombreCompleto: string;
   email: string;
-  rol: string;
-  eliminado: boolean;
+  telefono: string;
+  fechaNacimiento: string; // ISO 8601: 'YYYY-MM-DD'
+  estaActivo: boolean;
 }
 
-export interface ApiResponse<T> {
-  data: T;
-  mensaje: string;
-  exito: boolean;
+export interface FormularioData {
+  nombreCompleto: string;
+  email: string;
+  telefono: string;
+  fechaNacimiento: string;
 }

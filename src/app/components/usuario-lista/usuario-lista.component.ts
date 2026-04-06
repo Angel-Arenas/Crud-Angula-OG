@@ -4,8 +4,8 @@ import { Usuario } from '../../modelos/usuario.model';
 
 @Component({
   selector: 'app-usuario-lista',
-  standalone: true,            // ← standalone
-  imports: [CommonModule],     // ← solo necesita *ngFor, *ngIf, ngClass
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './usuario-lista.component.html',
   styleUrls: ['./usuario-lista.component.css']
 })
@@ -22,15 +22,14 @@ export class UsuarioListaComponent {
   @Output() eliminar = new EventEmitter<number>();
   @Output() nuevo    = new EventEmitter<void>();
 
-  onEditar(usuario: Usuario): void {
-    this.editar.emit(usuario);
+  // Formatea 'YYYY-MM-DD' a 'DD/MM/YYYY' para mostrar en la tabla
+  formatearFecha(fecha: string): string {
+    if (!fecha) return '—';
+    const [anio, mes, dia] = fecha.split('-');
+    return `${dia}/${mes}/${anio}`;
   }
 
-  onEliminar(id: number): void {
-    this.eliminar.emit(id);
-  }
-
-  onNuevo(): void {
-    this.nuevo.emit();
-  }
+  onEditar(usuario: Usuario): void   { this.editar.emit(usuario); }
+  onEliminar(id: number): void       { this.eliminar.emit(id); }
+  onNuevo(): void                    { this.nuevo.emit(); }
 }
